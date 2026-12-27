@@ -1,20 +1,55 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# WSE Sydney — Precision Estimating
 
-# Run and deploy your AI Studio app
+A conversion-focused web application redesign for **WSE Sydney**, offering professional water and sewer infrastructure estimating services across Greater Sydney and beyond. Built to improve lead generation, streamline Bill of Quantities (BOQ) requests, and give contractors a clearer experience.
 
-This contains everything you need to run your app locally.
+**[Live Demo](https://wse-sydney-rebuild.vercel.app)**
 
-View your app in AI Studio: https://ai.studio/apps/454187a7-28b0-48f6-a9aa-ae7ecab47498
+## Features
 
-## Run Locally
+- Multi-page marketing and service showcase (`About`, `Services`, `Service Details`, `Project Details`, `Locations`, `FAQ`)
+- Interactive **Estimator** and **Request BOQ** workflows for contractor quote requests
+- Admin login view (`AdminLogin`) and Express backend with SQLite persistence
+- Email notifications via Resend
+- Smooth UI transitions with Motion and Lucide icons
 
-**Prerequisites:**  Node.js
+## Tech Stack
 
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router 7, Motion, Lucide React
+- **Backend:** Express, `better-sqlite3`, JWT & `bcryptjs`, Multer, Resend
+- **AI Integration:** `@google/genai`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+
+### Setup
+
+```bash
+git clone https://github.com/Abdullah-PyDev/WSE-Sydney-Rebuild.git
+cd WSE-Sydney-Rebuild
+npm install
+cp .env.example .env
+```
+
+Fill in the variables in `.env`:
+
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Gemini API key for AI-assisted features |
+| `JWT_SECRET` | Secret key for signing auth tokens |
+
+### Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the app via `tsx server.ts` |
+| `npm run start` | Runs `server.ts` with Node (`--experimental-strip-types`) |
+| `npm run build` | Builds the frontend bundle with Vite |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs TypeScript type checking (`tsc --noEmit`) |
+
+## Additional Documentation
+
+See [`DJANGO_IMPLEMENTATION.md`](./DJANGO_IMPLEMENTATION.md) for notes on an alternative Django backend implementation.
